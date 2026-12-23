@@ -1,0 +1,944 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELVET & GOLD PERFUMES — Luxury Perfumes, Oud, Body Mists & Gift Sets</title>
+  <meta name="description" content="Velvet & Gold Perfumes — luxury perfumes, Arabian oud, body mists and gift sets. Order online and pay on delivery.">
+  <meta property="og:title" content="VELVET & GOLD — Premium Multi-Vendor Shop">
+  <meta property="og:description" content="Shop from multiple signature scents across all 18 scents of Nigeria, Nigeria.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&amp;q=80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================================================
+     ANNOUNCEMENT BAR
+     ============================================================ -->
+<div id="announcement-bar" class="brand-bg text-white text-xs md:text-sm py-2 px-4 text-center font-medium relative">
+  <span id="announcement-text">🚚 Free delivery on orders above ₦50,000 • Pay on delivery available — order today!</span>
+</div>
+
+<!-- ============================================================
+     MAIN NAVIGATION
+     ============================================================ -->
+<header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16 gap-3">
+      <!-- Mobile menu button -->
+      <button id="mobile-menu-btn" class="md:hidden btn-ghost p-2" aria-label="Open menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+
+      <!-- Logo -->
+      <a href="#home" onclick="showPage('home');return false;" class="flex items-center gap-2 flex-shrink-0">
+        <div class="w-9 h-9 rounded-lg brand-bg flex items-center justify-center">
+          <i data-lucide="store" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-base tracking-tight brand-text">VELVET & GOLD</div>
+          <div class="text-[10px] font-semibold tracking-widest text-gray-500 -mt-0.5">PERFUMES</div>
+        </div>
+      </a>
+
+      <!-- Desktop search -->
+      <div class="hidden md:flex flex-1 max-w-xl mx-4">
+        <div class="relative w-full">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input id="desktop-search" type="text" placeholder="Search products, brands, collections..." class="input-field pl-9 pr-3">
+        </div>
+      </div>
+
+      <!-- Desktop nav links -->
+      <nav class="hidden lg:flex items-center gap-5">
+        <a href="#home" class="nav-link" onclick="showPage('home');return false;">Home</a>
+        <a href="#shop" class="nav-link" onclick="showPage('shop');return false;">Shop</a>
+        <a href="#categories" class="nav-link" onclick="showPage('home');setTimeout(()=>document.getElementById('popular-categories')?.scrollIntoView({behavior:'smooth'}),100);return false;">Categories</a>
+        <a href="#about" class="nav-link" onclick="showPage('about');return false;">About</a>
+        <a href="#contact" class="nav-link" onclick="showPage('contact');return false;">Contact</a>
+      </nav>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-1 sm:gap-2">
+        <button onclick="openCart()" class="btn-ghost relative p-2" aria-label="Cart">
+          <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+          <span id="cart-count" class="absolute -top-0.5 -right-0.5 bg-red-600 text-white text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1">0</span>
+        </button>
+        <button onclick="showPage('signin')" class="hidden sm:inline-flex btn-ghost text-sm">Sign In</button>
+        <button onclick="showPage('signup')" class="hidden sm:inline-flex btn-primary text-sm !py-2 !px-3">Sign Up</button>
+      </div>
+    </div>
+    <!-- Mobile search -->
+    <div class="md:hidden pb-3">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+        <input id="mobile-search" type="text" placeholder="Search products..." class="input-field pl-9 pr-3">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div id="drawer-overlay" class="drawer-overlay" onclick="closeMobileMenu()"></div>
+<aside id="mobile-drawer" class="mobile-drawer">
+  <div class="p-5 border-b border-gray-200 flex items-center justify-between">
+    <span class="font-bold text-lg brand-text">Menu</span>
+    <button onclick="closeMobileMenu()" class="btn-ghost p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  <nav class="p-4 flex flex-col gap-1">
+    <a href="#home" class="dash-link" onclick="showPage('home');closeMobileMenu();return false;"><i data-lucide="home" class="w-4 h-4"></i> Home</a>
+    <a href="#shop" class="dash-link" onclick="showPage('shop');closeMobileMenu();return false;"><i data-lucide="shopping-bag" class="w-4 h-4"></i> Shop</a>
+    <a href="#categories" class="dash-link" onclick="showPage('home');closeMobileMenu();setTimeout(()=>document.getElementById('popular-categories')?.scrollIntoView({behavior:'smooth'}),200);return false;"><i data-lucide="grid-3x3" class="w-4 h-4"></i> Categories</a>
+    <a href="#about" class="dash-link" onclick="showPage('about');closeMobileMenu();return false;"><i data-lucide="info" class="w-4 h-4"></i> About Us</a>
+    <a href="#contact" class="dash-link" onclick="showPage('contact');closeMobileMenu();return false;"><i data-lucide="mail" class="w-4 h-4"></i> Contact</a>
+    <div class="border-t border-gray-200 my-2"></div>
+    <a href="#signin" class="dash-link" onclick="showPage('signin');closeMobileMenu();return false;"><i data-lucide="log-in" class="w-4 h-4"></i> Sign In</a>
+    <a href="#signup" class="dash-link" onclick="showPage('signup');closeMobileMenu();return false;"><i data-lucide="user-plus" class="w-4 h-4"></i> Sign Up</a>
+    <a href="#collection-register" class="dash-link" onclick="showPage('collection-register');closeMobileMenu();return false;"><i data-lucide="store" class="w-4 h-4"></i> Shop Gift Sets</a>
+    <div class="border-t border-gray-200 my-2"></div>
+    <a href="#collection-dashboard" class="dash-link" onclick="showPage('collection-dashboard');closeMobileMenu();return false;"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Order Dashboard</a>
+    <a href="#admin-dashboard" class="dash-link" onclick="showPage('admin-dashboard');closeMobileMenu();return false;"><i data-lucide="shield" class="w-4 h-4"></i> Admin Dashboard</a>
+  </nav>
+</aside>
+
+<!-- Cart drawer -->
+<aside id="cart-drawer" class="cart-drawer">
+  <div class="p-4 border-b border-gray-200 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <i data-lucide="shopping-cart" class="w-5 h-5 brand-text"></i>
+      <span class="font-bold">Your Cart</span>
+      <span id="cart-count-label" class="text-xs text-gray-500">(0 items)</span>
+    </div>
+    <button onclick="closeCart()" class="btn-ghost p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+  <div class="border-t border-gray-200 p-4 space-y-3">
+    <div class="flex justify-between text-sm">
+      <span class="text-gray-600">Subtotal</span>
+      <span id="cart-subtotal" class="font-bold">₦0</span>
+    </div>
+    <div class="text-xs text-gray-500">Delivery and taxes calculated at checkout.</div>
+    <button onclick="checkoutDemo()" class="btn-primary w-full">Proceed to Checkout</button>
+    <button onclick="clearCart()" class="btn-ghost w-full justify-center text-sm text-gray-500">Clear Cart</button>
+  </div>
+</aside>
+
+<!-- ============================================================
+     PAGE: HOME
+     ============================================================ -->
+<main id="page-home" class="page active">
+
+  <!-- HERO SECTION -->
+  <section class="relative w-full bg-gray-900 overflow-hidden" style="min-height: 460px;">
+    <div id="hero-carousel" class="relative w-full" style="min-height: 460px;">
+      <!-- Slides injected by JS -->
+    </div>
+    <button onclick="prevHero()" class="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-lg" aria-label="Previous slide">
+      <i data-lucide="chevron-left" class="w-5 h-5 text-gray-800"></i>
+    </button>
+    <button onclick="nextHero()" class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-lg" aria-label="Next slide">
+      <i data-lucide="chevron-right" class="w-5 h-5 text-gray-800"></i>
+    </button>
+    <div id="hero-indicators" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2"></div>
+  </section>
+
+  <!-- PROMOTIONAL BANNERS -->
+  <section class="bg-white py-10 md:py-14">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="mb-6">
+        <h2 class="section-title">Today's Promotions</h2>
+        <p class="section-sub">Handpicked offers from our perfume collections.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="promo-banners"></div>
+    </div>
+  </section>
+
+  <!-- POPULAR CATEGORIES -->
+  <section id="popular-categories" class="bg-gray-50 py-10 md:py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between mb-6">
+        <div>
+          <h2 class="section-title">Popular Categories</h2>
+          <p class="section-sub">Browse our most-loved fragrance families.</p>
+        </div>
+        <a href="#shop" onclick="showPage('shop');return false;" class="hidden sm:inline-flex btn-ghost text-sm brand-text font-semibold">
+          View all <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+      <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3 md:gap-4"></div>
+    </div>
+  </section>
+
+  <!-- FLASH SALES -->
+  <section class="bg-white py-10 md:py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center">
+            <i data-lucide="zap" class="w-5 h-5 text-red-600"></i>
+          </div>
+          <div>
+            <h2 class="section-title">Flash Sales</h2>
+            <p class="section-sub">Limited-time discounts — grab them before they're gone!</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-gray-500 mr-1">Ends in</span>
+          <div class="timer-box"><div class="num" id="flash-h">00</div><div class="lbl">Hrs</div></div>
+          <div class="timer-box"><div class="num" id="flash-m">00</div><div class="lbl">Min</div></div>
+          <div class="timer-box"><div class="num" id="flash-s">00</div><div class="lbl">Sec</div></div>
+        </div>
+      </div>
+      <div id="flash-sales-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="bg-gray-50 py-10 md:py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between mb-6">
+        <div>
+          <h2 class="section-title">Featured Products</h2>
+          <p class="section-sub">Top picks our customers keep reordering.</p>
+        </div>
+        <a href="#shop" onclick="showPage('shop');return false;" class="hidden sm:inline-flex btn-ghost text-sm brand-text font-semibold">
+          Shop all <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+      <div id="featured-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- TRENDING PRODUCTS -->
+  <section class="bg-white py-10 md:py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="mb-6">
+        <h2 class="section-title">Trending Now</h2>
+        <p class="section-sub">What fragrance lovers are buying this week.</p>
+      </div>
+      <div id="trending-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- FEATURED SELLERS -->
+  <section class="bg-gray-50 py-10 md:py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="mb-6">
+        <h2 class="section-title">Featured Collections</h2>
+        <p class="section-sub">Signature collections for every mood and occasion.</p>
+      </div>
+      <div id="featured-collections-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- SHOP BY LOCATION -->
+  <section class="bg-white py-10 md:py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="mb-6">
+        <h2 class="section-title">Shop by Scent</h2>
+        <p class="section-sub">Pick a scent family to find your next signature.</p>
+      </div>
+      <div id="lga-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 md:gap-3"></div>
+    </div>
+  </section>
+
+  <!-- RECENTLY ADDED -->
+  <section class="bg-gray-50 py-10 md:py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="mb-6">
+        <h2 class="section-title">Recently Added</h2>
+        <p class="section-sub">Fresh arrivals just added to the shop.</p>
+      </div>
+      <div id="recent-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- SPONSORED PRODUCTS -->
+  <section class="bg-white py-10 md:py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-center gap-2 mb-6">
+        <i data-lucide="megaphone" class="w-5 h-5 brand-text"></i>
+        <h2 class="section-title">Sponsored</h2>
+      </div>
+      <div id="sponsored-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="brand-bg py-12 md:py-16">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold text-white">Stay ahead of the market</h2>
+      <p class="text-green-100 mt-2 text-sm md:text-base">Get exclusive deals, new arrivals and scent tips delivered to your inbox.</p>
+      <form onsubmit="subscribeNewsletter(event)" class="mt-6 flex flex-col sm:flex-row gap-2 max-w-lg mx-auto">
+        <input id="newsletter-email" type="email" placeholder="Enter your email address" class="input-field flex-1 !border-transparent">
+        <button type="submit" class="btn-primary !bg-white !text-green-800 hover:!bg-green-50 font-bold px-6">Subscribe</button>
+      </form>
+      <div id="newsletter-msg" class="mt-3 text-sm font-medium"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     PAGE: SHOP / PRODUCT LISTING
+     ============================================================ -->
+<main id="page-shop" class="page">
+  <div class="bg-gray-50 border-b border-gray-200 py-6">
+    <div class="max-w-7xl mx-auto px-4">
+      <h1 class="text-2xl md:text-3xl font-bold">Shop Shop</h1>
+      <p class="text-gray-500 text-sm mt-1">Browse <span id="shop-count">24</span> products from happy customers across Nigeria.</p>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <aside class="lg:col-span-1">
+        <div class="card p-5 space-y-5">
+          <div>
+            <label class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2 block">Search</label>
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+              <input id="filter-search" type="text" placeholder="Search..." class="input-field pl-9">
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2 block">Category</label>
+            <select id="filter-category" class="input-field">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2 block">Scent Family</label>
+            <select id="filter-lga" class="input-field">
+              <option value="">All Scents</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2 block">Price Range (₦)</label>
+            <div class="flex gap-2">
+              <input id="filter-min" type="number" placeholder="Min" class="input-field">
+              <input id="filter-max" type="number" placeholder="Max" class="input-field">
+            </div>
+          </div>
+          <button onclick="applyFilters()" class="btn-primary w-full">Apply Filters</button>
+          <button onclick="resetFilters()" class="btn-ghost w-full justify-center text-sm text-gray-500">Reset</button>
+        </div>
+      </aside>
+      <div class="lg:col-span-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <span id="shop-result-label" class="text-sm text-gray-500">Showing all products</span>
+          <select id="shop-sort" onchange="applyFilters()" class="input-field !w-auto">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="discount">Biggest Discount</option>
+          </select>
+        </div>
+        <div id="shop-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+        <div id="shop-empty" class="hidden text-center py-16">
+          <i data-lucide="package-search" class="w-12 h-12 mx-auto text-gray-300"></i>
+          <p class="mt-3 text-gray-500 font-medium">No products match your filters.</p>
+          <button onclick="resetFilters()" class="btn-outline mt-4">Reset Filters</button>
+        </div>
+        <div class="text-center mt-8">
+          <button id="load-more-btn" onclick="loadMoreProducts()" class="btn-outline">Load More Products</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============================================================
+     PAGE: PRODUCT DETAILS
+     ============================================================ -->
+<main id="page-product" class="page">
+  <div class="max-w-7xl mx-auto px-4 py-6">
+    <button onclick="history.length>1 ? showPage('shop') : showPage('home')" class="btn-ghost text-sm mb-4">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to shop
+    </button>
+    <div id="product-detail-content"></div>
+  </div>
+</main>
+
+<!-- ============================================================
+     PAGE: SIGN IN — GLASSMORPHISM ANIMATED
+     ============================================================ -->
+<main id="page-signin" class="page">
+  <section class="auth-page">
+    <div class="auth-grid"></div>
+    <div class="auth-orb orb-1"></div>
+    <div class="auth-orb orb-2"></div>
+    <div class="auth-orb orb-3"></div>
+
+    <button class="auth-back" onclick="showPage('home')">
+      <i data-lucide="arrow-left"></i> Back to Market
+    </button>
+
+    <div class="auth-shell">
+      <!-- Brand panel -->
+      <div class="auth-brand-panel">
+        <div class="auth-logo-wrap">
+          <div class="auth-logo-mark">
+            <i data-lucide="store" class="w-8 h-8 text-white"></i>
+          </div>
+          <div class="auth-logo-text">
+            <div class="top">VELVET & GOLD</div>
+            <div class="bottom">PERFUMES</div>
+          </div>
+        </div>
+        <h2 class="auth-headline">Welcome back to Nigeria's<br>luxury perfume shop.</h2>
+        <p class="auth-subline">Sign in to track orders, manage your wishlist and reorder your favourite scents.</p>
+
+        <div class="auth-perks">
+          <div class="auth-perk"><i data-lucide="shield-check"></i> Original, long-lasting fragrances</div>
+          <div class="auth-perk"><i data-lucide="truck"></i> Fast delivery to your doorstep</div>
+          <div class="auth-perk"><i data-lucide="sparkles"></i> Exclusive member-only flash sales</div>
+        </div>
+      </div>
+
+      <!-- Form panel -->
+      <div class="auth-form-panel">
+        <h3 class="auth-form-title">Sign in to your account</h3>
+        <p class="auth-form-sub">Enter your details below to continue.</p>
+
+        <form onsubmit="handleSignIn(event)" novalidate="">
+          <div class="glass-field">
+            <label for="signin-email">Email Address</label>
+            <input id="signin-email" type="email" class="glass-input" placeholder="you@example.com" autocomplete="email" required="">
+          </div>
+
+          <div class="glass-field has-icon">
+            <label for="signin-password">Password</label>
+            <input id="signin-password" type="password" class="glass-input" placeholder="••••••••" autocomplete="current-password" required="">
+            <button type="button" onclick="togglePassword('signin-password', this)" class="glass-input-icon" aria-label="Show password">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="glass-row">
+            <label class="glass-check">
+              <input type="checkbox" id="signin-remember">
+              <span>Remember me</span>
+            </label>
+            <a href="#" onclick="toast('Password reset is a frontend demo only.','info');return false;" class="glass-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="glass-btn">
+            <i data-lucide="log-in" class="w-4 h-4"></i> Sign In Securely
+          </button>
+
+          <div class="glass-divider">or continue with</div>
+
+          <div class="glass-social-row">
+            <button type="button" onclick="toast('Social sign-in is a frontend demo.','info')" class="glass-social-btn">
+              <i data-lucide="chrome"></i> Google
+            </button>
+            <button type="button" onclick="toast('Social sign-in is a frontend demo.','info')" class="glass-social-btn">
+              <i data-lucide="facebook"></i> Facebook
+            </button>
+          </div>
+        </form>
+
+        <p class="auth-foot">
+          New to VELVET & GOLD? <a href="#signup" onclick="showPage('signup');return false;">Create an account</a>
+        </p>
+
+        <div class="auth-demo-note">
+          <strong>Demo notice:</strong> Authentication is a frontend demonstration only. Real accounts, sessions and passwords will be handled securely by Supabase.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================
+     PAGE: SIGN UP — GLASSMORPHISM ANIMATED
+     ============================================================ -->
+<main id="page-signup" class="page">
+  <section class="auth-page">
+    <div class="auth-grid"></div>
+    <div class="auth-orb orb-1"></div>
+    <div class="auth-orb orb-2"></div>
+    <div class="auth-orb orb-3"></div>
+
+    <button class="auth-back" onclick="showPage('home')">
+      <i data-lucide="arrow-left"></i> Back to Market
+    </button>
+
+    <div class="auth-shell">
+      <!-- Brand panel -->
+      <div class="auth-brand-panel">
+        <div class="auth-logo-wrap">
+          <div class="auth-logo-mark">
+            <i data-lucide="store" class="w-8 h-8 text-white"></i>
+          </div>
+          <div class="auth-logo-text">
+            <div class="top">VELVET & GOLD</div>
+            <div class="bottom">PERFUMES</div>
+          </div>
+        </div>
+        <h2 class="auth-headline">Join the scent club<br>built for Nigeria.</h2>
+        <p class="auth-subline">Create your free account and unlock member deals on perfumes and gift sets.</p>
+
+        <div class="auth-perks">
+          <div class="auth-perk"><i data-lucide="user-plus"></i> One account for shopping &amp; tracking</div>
+          <div class="auth-perk"><i data-lucide="heart"></i> Save products to your wishlist</div>
+          <div class="auth-perk"><i data-lucide="badge-check"></i> Faster checkout with saved details</div>
+        </div>
+      </div>
+
+      <!-- Form panel -->
+      <div class="auth-form-panel">
+        <h3 class="auth-form-title">Create your account</h3>
+        <p class="auth-form-sub">It takes less than a minute — no card required.</p>
+
+        <form onsubmit="handleSignUp(event)" novalidate="">
+          <div class="glass-field">
+            <label for="signup-name">Full Name</label>
+            <input id="signup-name" type="text" class="glass-input" placeholder="Adebayo Oluwaseun" autocomplete="name" required="">
+          </div>
+
+          <div class="glass-field">
+            <label for="signup-email">Email Address</label>
+            <input id="signup-email" type="email" class="glass-input" placeholder="you@example.com" autocomplete="email" required="">
+          </div>
+
+          <div class="glass-field">
+            <label for="signup-phone">Phone Number</label>
+            <input id="signup-phone" type="tel" class="glass-input" placeholder="08012345678" autocomplete="tel" required="">
+          </div>
+
+          <div class="glass-field has-icon">
+            <label for="signup-password">Password</label>
+            <input id="signup-password" type="password" class="glass-input" placeholder="Minimum 6 characters" autocomplete="new-password" minlength="6" required="" oninput="updatePasswordStrength(this.value)">
+            <button type="button" onclick="togglePassword('signup-password', this)" class="glass-input-icon" aria-label="Show password">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+            <div class="pw-strength"><div id="pw-strength-fill" class="pw-strength-fill"></div></div>
+            <div id="pw-hint" class="pw-hint">Use 6+ characters. Mix letters &amp; numbers for a stronger password.</div>
+          </div>
+
+          <div class="glass-field has-icon">
+            <label for="signup-confirm">Confirm Password</label>
+            <input id="signup-confirm" type="password" class="glass-input" placeholder="Repeat password" autocomplete="new-password" required="">
+            <button type="button" onclick="togglePassword('signup-confirm', this)" class="glass-input-icon" aria-label="Show password">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <label class="glass-check" style="margin-top:.15rem;">
+            <input id="signup-terms" type="checkbox" required="">
+            <span style="font-size:.76rem; color:rgba(255,255,255,.82);">
+              I agree to the <a href="#" class="glass-link">Terms &amp; Conditions</a> and <a href="#" class="glass-link">Privacy Policy</a>.
+            </span>
+          </label>
+
+          <button type="submit" class="glass-btn">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> Create My Account
+          </button>
+        </form>
+
+        <p class="auth-foot">
+          Already have an account? <a href="#signin" onclick="showPage('signin');return false;">Sign in here</a>
+        </p>
+
+        <div class="auth-demo-note">
+          <strong>Demo notice:</strong> This form is a frontend demonstration only. Real signup and email verification will be powered by Supabase Auth.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================
+     PAGE: SELLER REGISTRATION
+     ============================================================ -->
+<main id="page-collection-register" class="page">
+  <div class="min-h-[70vh] py-12 px-4 bg-gray-50">
+    <div class="card p-6 md:p-8 w-full max-w-2xl mx-auto">
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-xl brand-bg flex items-center justify-center mx-auto">
+          <i data-lucide="store" class="w-6 h-6 text-white"></i>
+        </div>
+        <h1 class="text-2xl font-bold mt-3">Order from Velvet & Gold</h1>
+        <p class="text-sm text-gray-500 mt-1">Tell us where to deliver your perfumes.</p>
+      </div>
+      <form onsubmit="handleCollectionRegistration(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Full Name</label>
+          <input id="collection-name" type="text" required="" class="input-field" placeholder="Your full name">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Delivery Area</label>
+          <input id="collection-store" type="text" required="" class="input-field" placeholder="e.g. Ade Electronics">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Email Address</label>
+          <input id="collection-email" type="email" required="" class="input-field" placeholder="you@example.com">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Phone Number</label>
+          <input id="collection-phone" type="tel" required="" class="input-field" placeholder="08012345678">
+        </div>
+        <div class="md:col-span-2">
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Delivery Address</label>
+          <input id="collection-address" type="text" required="" class="input-field" placeholder="Street address">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Scent Preference</label>
+          <select id="collection-lga" required="" class="input-field"></select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Favourite Category</label>
+          <select id="collection-category" required="" class="input-field"></select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Password</label>
+          <div class="relative">
+            <input id="collection-password" type="password" required="" minlength="6" class="input-field pr-10" placeholder="Min. 6 characters">
+            <button type="button" onclick="togglePassword('collection-password', this)" class="absolute right-2 top-1/2 -translate-y-1/2 btn-ghost p-1.5">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Confirm Password</label>
+          <div class="relative">
+            <input id="collection-confirm" type="password" required="" class="input-field pr-10" placeholder="Repeat password">
+            <button type="button" onclick="togglePassword('collection-confirm', this)" class="absolute right-2 top-1/2 -translate-y-1/2 btn-ghost p-1.5">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <div class="md:col-span-2">
+          <label class="flex items-start gap-2 text-xs text-gray-600 cursor-pointer">
+            <input id="collection-terms" type="checkbox" required="" class="mt-0.5 rounded border-gray-300">
+            <span>I agree to the <a href="#" class="brand-text font-medium">Collection Terms &amp; Conditions</a>, including commission structure and delivery policies.</span>
+          </label>
+        </div>
+        <div class="md:col-span-2">
+          <button type="submit" class="btn-primary w-full">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- ============================================================
+     PAGE: SELLER STOREFRONT
+     ============================================================ -->
+<main id="page-storefront" class="page">
+  <div id="storefront-content"></div>
+</main>
+
+<!-- ============================================================
+     PAGE: SELLER DASHBOARD
+     ============================================================ -->
+<main id="page-collection-dashboard" class="page">
+  <div class="flex min-h-screen bg-gray-50">
+    <aside class="dash-sidebar hidden md:block p-4">
+      <div class="flex items-center gap-2 px-2 mb-6">
+        <div class="w-8 h-8 rounded-lg brand-bg flex items-center justify-center">
+          <i data-lucide="store" class="w-4 h-4 text-white"></i>
+        </div>
+        <span class="font-bold text-sm">My Orders</span>
+      </div>
+      <nav class="space-y-1">
+        <a class="dash-link active" onclick="switchCollectionTab('overview')" data-collection-tab="overview"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Overview</a>
+        <a class="dash-link" onclick="switchCollectionTab('products')" data-collection-tab="products"><i data-lucide="package" class="w-4 h-4"></i> Products</a>
+        <a class="dash-link" onclick="switchCollectionTab('orders')" data-collection-tab="orders"><i data-lucide="clipboard-list" class="w-4 h-4"></i> Orders</a>
+        <a class="dash-link" onclick="switchCollectionTab('store')" data-collection-tab="store"><i data-lucide="settings" class="w-4 h-4"></i> Store Settings</a>
+        <a class="dash-link" onclick="switchCollectionTab('analytics')" data-collection-tab="analytics"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> Analytics</a>
+      </nav>
+      <div class="mt-8 px-2">
+        <button onclick="showPage('home')" class="btn-ghost text-sm w-full justify-start"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to store</button>
+      </div>
+    </aside>
+    <div class="flex-1 min-w-0">
+      <header class="bg-white border-b border-gray-200 px-4 md:px-8 py-4 flex items-center justify-between">
+        <h1 class="text-lg font-bold">Order Dashboard</h1>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-gray-500 hidden sm:inline">Customer</span>
+          <div class="w-8 h-8 rounded-full brand-bg flex items-center justify-center text-white text-xs font-bold">DS</div>
+        </div>
+      </header>
+      <div class="p-4 md:p-8">
+        <div id="collection-tab-overview" class="collection-tab"></div>
+        <div id="collection-tab-products" class="collection-tab hidden"></div>
+        <div id="collection-tab-orders" class="collection-tab hidden"></div>
+        <div id="collection-tab-store" class="collection-tab hidden"></div>
+        <div id="collection-tab-analytics" class="collection-tab hidden"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============================================================
+     PAGE: ADMIN DASHBOARD
+     ============================================================ -->
+<main id="page-admin-dashboard" class="page">
+  <div class="flex min-h-screen bg-gray-50">
+    <aside class="dash-sidebar hidden md:block p-4">
+      <div class="flex items-center gap-2 px-2 mb-6">
+        <div class="w-8 h-8 rounded-lg brand-bg flex items-center justify-center">
+          <i data-lucide="shield" class="w-4 h-4 text-white"></i>
+        </div>
+        <span class="font-bold text-sm">Admin Panel</span>
+      </div>
+      <nav class="space-y-1">
+        <a class="dash-link active" onclick="switchAdminTab('overview')" data-admin-tab="overview"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Overview</a>
+        <a class="dash-link" onclick="switchAdminTab('collections')" data-admin-tab="collections"><i data-lucide="store" class="w-4 h-4"></i> Collections</a>
+        <a class="dash-link" onclick="switchAdminTab('customers')" data-admin-tab="customers"><i data-lucide="users" class="w-4 h-4"></i> Customers</a>
+        <a class="dash-link" onclick="switchAdminTab('products')" data-admin-tab="products"><i data-lucide="package" class="w-4 h-4"></i> Products</a>
+        <a class="dash-link" onclick="switchAdminTab('categories')" data-admin-tab="categories"><i data-lucide="grid-3x3" class="w-4 h-4"></i> Categories</a>
+        <a class="dash-link" onclick="switchAdminTab('promotions')" data-admin-tab="promotions"><i data-lucide="megaphone" class="w-4 h-4"></i> Promotions</a>
+        <a class="dash-link" onclick="switchAdminTab('homepage')" data-admin-tab="homepage"><i data-lucide="home" class="w-4 h-4"></i> Homepage</a>
+        <a class="dash-link" onclick="switchAdminTab('orders')" data-admin-tab="orders"><i data-lucide="clipboard-list" class="w-4 h-4"></i> Orders</a>
+        <a class="dash-link" onclick="switchAdminTab('settings')" data-admin-tab="settings"><i data-lucide="settings" class="w-4 h-4"></i> Settings</a>
+      </nav>
+      <div class="mt-8 px-2">
+        <button onclick="showPage('home')" class="btn-ghost text-sm w-full justify-start"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to shop</button>
+      </div>
+    </aside>
+    <div class="flex-1 min-w-0">
+      <header class="bg-white border-b border-gray-200 px-4 md:px-8 py-4 flex items-center justify-between">
+        <h1 class="text-lg font-bold">Admin Dashboard</h1>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-gray-500 hidden sm:inline">Administrator</span>
+          <div class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-white text-xs font-bold">AD</div>
+        </div>
+      </header>
+      <div class="p-4 md:p-8">
+        <div id="admin-tab-overview" class="admin-tab"></div>
+        <div id="admin-tab-collections" class="admin-tab hidden"></div>
+        <div id="admin-tab-customers" class="admin-tab hidden"></div>
+        <div id="admin-tab-products" class="admin-tab hidden"></div>
+        <div id="admin-tab-categories" class="admin-tab hidden"></div>
+        <div id="admin-tab-promotions" class="admin-tab hidden"></div>
+        <div id="admin-tab-homepage" class="admin-tab hidden"></div>
+        <div id="admin-tab-orders" class="admin-tab hidden"></div>
+        <div id="admin-tab-settings" class="admin-tab hidden"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============================================================
+     PAGE: ABOUT
+     ============================================================ -->
+<main id="page-about" class="page">
+  <div class="bg-gray-50 border-b border-gray-200 py-10">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h1 class="text-3xl md:text-4xl font-bold">About VELVET & GOLD</h1>
+      <p class="text-gray-500 mt-3 max-w-2xl mx-auto">A luxury perfume shop for long-lasting fragrances, Arabian oud, body mists and gift sets — order online and pay on delivery.</p>
+    </div>
+  </div>
+  <div class="max-w-4xl mx-auto px-4 py-12 space-y-8">
+    <div class="card p-6">
+      <h2 class="text-xl font-bold mb-2">Our Mission</h2>
+      <p class="text-gray-600 text-sm leading-relaxed">To help every customer find a signature scent they love, with honest prices, original fragrances and easy ordering.</p>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div class="card p-5 text-center">
+        <i data-lucide="shield-check" class="w-8 h-8 mx-auto brand-text"></i>
+        <h3 class="font-bold mt-2">Original Fragrances</h3>
+        <p class="text-xs text-gray-500 mt-1">Every bottle is checked before dispatch.</p>
+      </div>
+      <div class="card p-5 text-center">
+        <i data-lucide="truck" class="w-8 h-8 mx-auto brand-text"></i>
+        <h3 class="font-bold mt-2">Fast Delivery</h3>
+        <p class="text-xs text-gray-500 mt-1">Perfumes delivered to your doorstep.</p>
+      </div>
+      <div class="card p-5 text-center">
+        <i data-lucide="handshake" class="w-8 h-8 mx-auto brand-text"></i>
+        <h3 class="font-bold mt-2">Customer First</h3>
+        <p class="text-xs text-gray-500 mt-1">Friendly help choosing your scent.</p>
+      </div>
+    </div>
+    <div class="card p-6">
+      <h2 class="text-xl font-bold mb-2">Built for Growth</h2>
+      <p class="text-gray-600 text-sm leading-relaxed">Velvet & Gold is growing, with new collections added every season. Order online in minutes, pay on delivery, and reorder your favourites anytime.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ============================================================
+     PAGE: CONTACT
+     ============================================================ -->
+<main id="page-contact" class="page">
+  <div class="bg-gray-50 border-b border-gray-200 py-10">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h1 class="text-3xl md:text-4xl font-bold">Contact Us</h1>
+      <p class="text-gray-500 mt-3">We're here to help. Reach out to the Velvet & Gold team.</p>
+    </div>
+  </div>
+  <div class="max-w-4xl mx-auto px-4 py-12">
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="card p-6 space-y-4">
+        <div class="flex items-start gap-3">
+          <i data-lucide="map-pin" class="w-5 h-5 brand-text mt-0.5"></i>
+          <div>
+            <div class="font-semibold text-sm">Office Address</div>
+            <div class="text-sm text-gray-600">Nigeria — delivery nationwide</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <i data-lucide="phone" class="w-5 h-5 brand-text mt-0.5"></i>
+          <div>
+            <div class="font-semibold text-sm">Phone</div>
+            <div class="text-sm text-gray-600">+234 800 000 0000</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <i data-lucide="mail" class="w-5 h-5 brand-text mt-0.5"></i>
+          <div>
+            <div class="font-semibold text-sm">Email</div>
+            <div class="text-sm text-gray-600">hello@velvetandgold.ng</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <i data-lucide="clock" class="w-5 h-5 brand-text mt-0.5"></i>
+          <div>
+            <div class="font-semibold text-sm">Support Hours</div>
+            <div class="text-sm text-gray-600">Mon – Sat, 8:00am – 6:00pm WAT</div>
+          </div>
+        </div>
+      </div>
+      <form onsubmit="toast('Message sent — this is a frontend demo.','success');event.target.reset();" class="card p-6 space-y-4">
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Full Name</label>
+          <input type="text" required="" class="input-field">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Email</label>
+          <input type="email" required="" class="input-field">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Message</label>
+          <textarea rows="4" required="" class="input-field" placeholder="How can we help?"></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full">Send Message</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="bg-gray-900 text-gray-300 mt-0">
+  <div class="max-w-7xl mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-8 h-8 rounded-lg brand-bg flex items-center justify-center">
+            <i data-lucide="store" class="w-4 h-4 text-white"></i>
+          </div>
+          <span class="font-extrabold text-white tracking-tight">VELVET & GOLD</span>
+        </div>
+        <p class="text-xs text-gray-400 leading-relaxed">Luxury perfumes, oud, body mists and gift sets — order online, pay on delivery.</p>
+        <div class="flex gap-2 mt-4">
+          <a href="#" class="w-8 h-8 rounded-full bg-gray-800 hover:bg-gray-700 flex items-center justify-center" aria-label="Facebook"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-gray-800 hover:bg-gray-700 flex items-center justify-center" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-gray-800 hover:bg-gray-700 flex items-center justify-center" aria-label="Twitter"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-gray-800 hover:bg-gray-700 flex items-center justify-center" aria-label="YouTube"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-sm mb-3">Shop</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#shop" onclick="showPage('shop');return false;" class="hover:text-white">Shop All Products</a></li>
+          <li><a href="#home" onclick="showPage('home');setTimeout(()=>document.getElementById('popular-categories')?.scrollIntoView({behavior:'smooth'}),100);return false;" class="hover:text-white">Categories</a></li>
+          <li><a href="#collection-register" onclick="showPage('collection-register');return false;" class="hover:text-white">Gift Sets</a></li>
+          <li><a href="#" class="hover:text-white">Order Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-sm mb-3">Company</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#about" onclick="showPage('about');return false;" class="hover:text-white">About Us</a></li>
+          <li><a href="#contact" onclick="showPage('contact');return false;" class="hover:text-white">Contact</a></li>
+          <li><a href="#" class="hover:text-white">Customer Support</a></li>
+          <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-sm mb-3">Get in Touch</h4>
+        <ul class="space-y-2 text-xs text-gray-400">
+          <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Nigeria</li>
+          <li class="flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5"></i> +234 800 000 0000</li>
+          <li class="flex items-center gap-2"><i data-lucide="mail" class="w-3.5 h-3.5"></i> hello@velvetandgold.ng</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+      <span>© <span id="footer-year"></span> VELVET & GOLD. All rights reserved.</span>
+      <span>Sample shop — replace products and contact details before launch.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     MODALS & TOAST CONTAINER
+     ============================================================ -->
+<div id="toast-container"></div>
+
+<div id="product-modal" class="modal-overlay" onclick="if(event.target===this)closeModal('product-modal')">
+  <div class="modal-box p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 id="product-modal-title" class="font-bold text-lg">Add Product</h3>
+      <button onclick="closeModal('product-modal')" class="btn-ghost p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <form onsubmit="saveProductDemo(event)" class="space-y-3">
+      <div>
+        <label class="text-xs font-semibold text-gray-600 mb-1 block">Product Name</label>
+        <input id="pm-name" type="text" required="" class="input-field">
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Category</label>
+          <select id="pm-category" class="input-field"></select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Stock Quantity</label>
+          <input id="pm-stock" type="number" required="" class="input-field" value="10">
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Price (₦)</label>
+          <input id="pm-price" type="number" required="" class="input-field">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-600 mb-1 block">Discount (%)</label>
+          <input id="pm-discount" type="number" min="0" max="90" value="0" class="input-field">
+        </div>
+      </div>
+      <div>
+        <label class="text-xs font-semibold text-gray-600 mb-1 block">Image URL</label>
+        <input id="pm-image" type="url" class="input-field" placeholder="https://..." oninput="previewProductImage(this.value)">
+        <div id="pm-image-preview" class="mt-2 hidden">
+          <img id="pm-image-preview-img" src="" alt="Preview" class="w-24 h-24 object-cover rounded-lg border border-gray-200">
+        </div>
+      </div>
+      <div>
+        <label class="text-xs font-semibold text-gray-600 mb-1 block">Description</label>
+        <textarea id="pm-desc" rows="2" class="input-field"></textarea>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button type="submit" class="btn-primary flex-1">Save Product</button>
+        <button type="button" onclick="closeModal('product-modal')" class="btn-ghost">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+
+</body></html>
